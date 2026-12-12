@@ -136,7 +136,7 @@ export async function getChannelWebhook(channel) {
     return hook;
 }
 
-const parser = new Parser(ParserConfiguration.Twhl());
+const parser = new Parser(ParserConfiguration.Twhl('https://twhl.info'));
 
 /**
  * 
