@@ -1,10 +1,10 @@
-import { Attachment, AttachmentBuilder, ChannelType, EmbedBuilder } from 'discord.js';
-import { getChannelWebhook, truncateText } from '../lib.js';
+import { ChannelType, EmbedBuilder } from 'discord.js';
+import { truncateText } from '../lib.js';
 import { hydrateWikiRevision } from '../types/model.hydrate.js';
 
 export const name = 'wiki-revision';
 
-const WIKI_TYPE_PAGE = 1;
+// const WIKI_TYPE_PAGE = 1;
 const WIKI_TYPE_UPLOAD = 2;
 const WIKI_TYPE_CATEGORY = 3;
 

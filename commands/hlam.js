@@ -1,10 +1,8 @@
-import { Message } from 'discord.js';
-
 export const name = 'hlam';
 export const description = 'Posts information about Half-Life Asset Manager.';
 
 /**
- * @param {Message} message 
+ * @param {import('discord.js').Message} message 
  * @param {Array<string>} args 
  * @param {import('../types/globals').botClient} bot
  */

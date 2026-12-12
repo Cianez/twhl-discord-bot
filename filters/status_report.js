@@ -1,4 +1,3 @@
-import { Message } from 'discord.js';
 import { maybe, choose } from '../lib.js';
 
 const cooldown = 1000 * 60 * 10; // 10 minutes
@@ -8,7 +7,7 @@ export const name = 'status-report';
 export const matcher = /status report/ig;
 
 /**
- * @param {Message} message 
+ * @param {import('discord.js').Message} message 
  * @param {import('../types/globals').botClient} bot 
  */
 export function execute(message, bot) {

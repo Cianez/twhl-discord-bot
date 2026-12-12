@@ -1,4 +1,3 @@
-import { Message } from 'discord.js';
 import { logError, memberHasAnyRole } from '../lib.js';
 
 export const name = 'honeypot_channel';
@@ -10,7 +9,7 @@ const honeypotChannelId = '1523148189849354250';
 const banAlreadyInProgress = new Set();
 
 /**
- * @param {Message} message 
+ * @param {import('discord.js').Message} message 
  * @param {import('../types/globals').botClient} bot 
  */
 export function execute(message, bot) {
@@ -50,7 +49,7 @@ export function execute(message, bot) {
         message.member.ban({
             reason: 'SPAMBOT - posted in the honeypot channel',
             deleteMessageSeconds: 60 * 60, // 1 hour
-        }).then(x => {
+        }).then(() => {
             // another scam defeated
             channel.send(messageText);
 

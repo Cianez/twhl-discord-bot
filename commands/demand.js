@@ -1,4 +1,3 @@
-import { Message, TextChannel } from 'discord.js';
 import { memberHasAllRoles } from '../lib.js';
 /** @import { Channel } from 'discord.js'; */
 
@@ -8,7 +7,7 @@ export const args = ['<thing to demand>'];
 export const hidden = true;
 
 /**
- * @param {Message} message 
+ * @param {import('discord.js').Message} message 
  * @param {Array<string>} args 
  * @param {import('../types/globals').botClient} bot
  */

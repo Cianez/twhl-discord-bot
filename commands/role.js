@@ -1,6 +1,6 @@
-import { SlashCommandBuilder } from '@discordjs/builders';
 import { MessageFlags } from 'discord.js';
 
+/** @import { SlashCommandBuilder } from '@discordjs/builders' */
 /** @import { Interaction, CacheType } from 'discord.js' */
 
 export const name = 'role';

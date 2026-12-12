@@ -1,11 +1,10 @@
-import { Message } from 'discord.js';
 
 export const name = 'cpp';
 export const description = 'Post a list of resources for learning C++';
 export const aliases = ['c++'];
 
 /**
- * @param {Message} message 
+ * @param {import('discord.js').Message} message 
  * @param {Array<string>} args 
  * @param {import('../types/globals').botClient} bot
  */

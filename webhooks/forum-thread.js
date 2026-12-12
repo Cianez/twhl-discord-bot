@@ -1,5 +1,5 @@
-import { Attachment, AttachmentBuilder, ChannelType, EmbedBuilder } from 'discord.js';
-import { getChannelWebhook, truncateText } from '../lib.js';
+import { ChannelType, EmbedBuilder } from 'discord.js';
+import { truncateText } from '../lib.js';
 import { hydrateForumThread } from '../types/model.hydrate.js';
 
 export const name = 'forum-thread';

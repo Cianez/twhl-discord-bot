@@ -1,4 +1,3 @@
-import { Message } from 'discord.js';
 import { memberHasAllRoles } from '../lib.js';
 import { execSync } from 'child_process';
 
@@ -7,10 +6,10 @@ export const description = 'Update the bot';
 export const hidden = true;
 
 /**
- * @param {Message} message
- * @param {Array<string>} args
+ * @param {import('discord.js').Message} message
+ * @param {Array<string>} _args
  */
-export async function execute(message, args) {
+export async function execute(message, _args) {
     const channel = message.channel;
     if (!channel.isSendable() || channel.isDMBased()) return;
     if (channel.name !== 'bot-testing-channel') return;

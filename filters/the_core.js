@@ -1,11 +1,10 @@
-import { Message } from 'discord.js';
 import { maybe, choose } from '../lib.js';
 
 export const name = 'the-core';
 export const matcher = /the core/ig;
 
 /**
- * @param {Message} message 
+ * @param {import('discord.js').Message} message 
  * @param {import('../types/globals').botClient} bot 
  */
 export function execute(message, bot) {

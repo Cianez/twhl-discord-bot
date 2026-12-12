@@ -1,16 +1,16 @@
-import { Attachment, AttachmentBuilder, ChannelType, EmbedBuilder } from 'discord.js';
+import { AttachmentBuilder, ChannelType, EmbedBuilder } from 'discord.js';
 import { logError } from '../lib.js';
 /** @import { Channel } from 'discord.js' */
 
 const honeypotChannelId = '1523148189849354250';
 
-const isImage = (/** @type {Attachment | AttachmentBuilder} */ attachment) => {
+const isImage = (/** @type {import('discord.js').Attachment | AttachmentBuilder} */ attachment) => {
     const extensions = ['.png', '.jpg', '.jpeg', '.gif'];
     const name = attachment.name;
     return name && extensions.some(e => name.endsWith(e));
 };
 
-const isMedia = (/** @type {Attachment | AttachmentBuilder} */ attachment) => {
+const isMedia = (/** @type {import('discord.js').Attachment | AttachmentBuilder} */ attachment) => {
     const extensions = ['.mp4', '.webm', '.mov', '.gifv'];
     const name = attachment.name;
     return name && extensions.some(e => name.endsWith(e));
@@ -82,7 +82,7 @@ export function register(bot) {
                     return new AttachmentBuilder(anyAttachment.attachment, {
                         name: a.name
                     });
-                } catch (_) {
+                } catch {
                     return null;
                 }
             }).filter(x => !!x);
@@ -159,7 +159,7 @@ export function register(bot) {
                                 return new AttachmentBuilder(anyAttachment.attachment, {
                                     name: a.name
                                 });
-                            } catch (_) {
+                            } catch {
                                 return null;
                             }
                         })

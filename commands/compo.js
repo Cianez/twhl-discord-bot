@@ -1,11 +1,10 @@
-import { Message } from 'discord.js';
 import { getJSON } from '../lib.js';
 
 export const name = 'compo';
 export const description = 'Posts information about any current competitions on TWHL.';
 
 /**
- * @param {Message} message 
+ * @param {import('discord.js').Message} message 
  * @param {Array<string>} args 
  * @param {import('../types/globals').botClient} bot
  */

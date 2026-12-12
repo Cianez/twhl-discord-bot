@@ -1,11 +1,10 @@
-import { Message } from 'discord.js';
 import { chooseBiased, delay } from '../lib.js';
 
 export const name = 'ping';
 export const description = 'Ping!';
 
 /**
- * @param {Message} message 
+ * @param {import('discord.js').Message} message 
  * @param {Array<string>} args 
  * @param {import('../types/globals').botClient} bot
  */
@@ -15,17 +14,17 @@ export function execute(message, args, bot) {
     pong.call(null, message, args, bot);
 }
 
-/** @type {Array<(message : Message, args? : Array<string>, bot? : import('../types/globals').botClient) => void>} */
+/** @type {Array<(message : import('discord.js').Message, args? : Array<string>, bot? : import('../types/globals').botClient) => void>} */
 const pongs = [
-    /** @param {Message} message */
+    /** @param {import('discord.js').Message} message */
     message => {
         if (message.channel.isSendable()) message.channel.send('Pong!');
     },
-    /** @param {Message} message */
+    /** @param {import('discord.js').Message} message */
     message => {
         if (message.channel.isSendable()) message.channel.send('Stop pinging me!');
     },
-    /** @param {Message} message */
+    /** @param {import('discord.js').Message} message */
     async (message) => {
         if (!message.channel.isSendable()) return;
 

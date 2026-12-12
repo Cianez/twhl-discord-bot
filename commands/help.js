@@ -1,4 +1,3 @@
-import { Message } from 'discord.js';
 
 const cooldown = 1000 * 60 * 10; // 10 minutes
 let lastRun = 0;
@@ -8,7 +7,7 @@ export const description = 'You already know what this does, because you\'re rea
 export const hidden = true;
 
 /**
- * @param {Message} message 
+ * @param {import('discord.js').Message} message 
  * @param {Array<string>} args 
  * @param {import('../types/globals').botClient} bot
  */

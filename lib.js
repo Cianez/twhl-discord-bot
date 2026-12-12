@@ -1,5 +1,4 @@
 import { request } from 'https';
-import { GuildMember } from 'discord.js';
 import { Parser, ParserConfiguration } from '@logicandtrick/twhl-wikicode-parser';
 
 import { createRequire } from 'node:module';
@@ -86,7 +85,7 @@ export function delay(ms) {
 
 /**
  * Check if the given member has at least one of the roles given in roleNames
- * @param {GuildMember} member - User
+ * @param {import('discord.js').GuildMember} member - User
  * @param {Array<string>} roleNames - Array of role names
  */
 export function memberHasAnyRole(member, roleNames) {
@@ -96,7 +95,7 @@ export function memberHasAnyRole(member, roleNames) {
 
 /**
  * Check if the given member has at all of the roles given in roleNames
- * @param {GuildMember} member - User
+ * @param {import('discord.js').GuildMember} member - User
  * @param {Array<string>} roleNames - Array of role names
  */
 export function memberHasAllRoles(member, roleNames) {

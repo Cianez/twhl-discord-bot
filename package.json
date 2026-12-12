@@ -12,5 +12,10 @@
     "discord.js": "^14.14.1",
     "winston": "^3.3.3"
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
+  }
 }
