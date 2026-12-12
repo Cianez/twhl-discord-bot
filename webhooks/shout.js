@@ -1,22 +1,19 @@
 import { ChannelType } from 'discord.js';
 import { getChannelWebhook } from '../lib.js';
+import { hydrateShout } from '../types/model.hydrate.js';
 
 export const name = 'shout';
 
 /**
  * 
- * @param {import('../types/models').Shout} shout 
+ * @param {import('../types/model.types').Shout} shout 
  * @param {import('../types/globals').botClient} bot 
  */
 export async function execute(request, response, shout, bot) {
     // validate shout content
     if (
-        !shout
-        || !Number.isInteger(shout.id)
-        || !Number.isInteger(shout.user_id)
-        || !(typeof shout.content === 'string') || !shout.content
-        || !(typeof shout.user === 'object') || !shout.user
-        || !(typeof shout.user.name === 'string') || !shout.user.name
+        !hydrateShout(shout)
+        || !shout.user
     ) {
         throw new Error('Invalid body');
     }

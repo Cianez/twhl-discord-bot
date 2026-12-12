@@ -1,25 +1,21 @@
 import { Attachment, AttachmentBuilder, ChannelType, EmbedBuilder } from 'discord.js';
 import { getChannelWebhook, truncateText } from '../lib.js';
+import { hydrateForumThread } from '../types/model.hydrate.js';
 
 export const name = 'forum-thread';
 
 /**
  * 
- * @param {import('../types/models').ForumThread} thread 
+ * @param {import('../types/model.types').ForumThread} thread 
  * @param {import('../types/globals').botClient} bot 
  */
 export async function execute(request, response, thread, bot) {
     // validate thread content
     if (
-        !thread
-        || !Number.isInteger(thread.id)
-        || !(typeof thread.title === 'string') || !thread.title
-        || !(typeof thread.forum === 'object') || !thread.forum
-        || !(typeof thread.forum.name === 'string') || !thread.forum.name
-        || !(typeof thread.last_post === 'object') || !thread.last_post
-        || !(typeof thread.last_post.content_text === 'string') || !thread.last_post.content_text
-        || !(typeof thread.user === 'object') || !thread.user
-        || !(typeof thread.user.name === 'string') || !thread.user.name
+        !hydrateForumThread(thread)
+        || !thread.user
+        || !thread.forum
+        || !thread.last_post
     ) {
         throw new Error('Invalid body');
     }
@@ -45,7 +41,7 @@ export async function execute(request, response, thread, bot) {
         .setAuthor({ name: `${thread.user.name} @ twhl.info`, iconURL: avatarUrl, url: `https://twhl.info/user/view/${thread.user.id}` })
         .setFooter({ text: `if it's spam please ping the moderators` });
 
-    const lastPostTime = Date.parse(thread.last_post.created_at);
+    const lastPostTime = thread.last_post.created_at;
     if (!Number.isNaN(lastPostTime)) embed.setTimestamp(lastPostTime);
 
     channel.send({
