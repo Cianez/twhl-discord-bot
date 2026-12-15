@@ -18,7 +18,7 @@ export async function execute(message, _args) {
     // try and get the version, if we can
     let version;
     try {
-        version = await runShellCommand('git log -1 --pretty=format:"`%h` (<t:%ct:R>) - *%s*"');
+        version = await runShellCommand("git log -1 --pretty=format:'`%h` (<t:%ct:R>) - *%s*'");
     } catch (e) {
         version = e + '';
     }

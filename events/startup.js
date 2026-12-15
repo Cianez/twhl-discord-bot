@@ -34,7 +34,7 @@ async function startupMessage(bot) {
     // try and get the version, if we can
     let message = 'Hello, world!';
     try {
-        const version = await runShellCommand('git log -1 --pretty=format:"`%h` (<t:%ct:R>)"');
+        const version = await runShellCommand("git log -1 --pretty=format:'`%h` (<t:%ct:R>)'");
         message += ` Version: ${version}`;
     } catch {
         // nothing
