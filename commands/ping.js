@@ -1,4 +1,8 @@
-import { chooseBiased, delay } from '../lib.js';
+import { chooseBiased, delay, logError } from '../lib.js';
+
+const cooldown = 1000 * 60 * 10; // 10 minutes
+let lastRun = 0;
+let annoyanceLevel = -2;
 
 export const name = 'ping';
 export const description = 'Ping!';
@@ -10,6 +14,24 @@ export const description = 'Ping!';
  */
 export function execute(message, args, bot) {
     if (bot.silenced === true) return;
+    if (!message.channel.isSendable()) return;
+
+    const now = +new Date();
+    const nextAllowedRun = lastRun + cooldown;
+    if (nextAllowedRun > now) {
+        annoyanceLevel++;
+        if (annoyanceLevel >= 0 && message.member) {
+            const seconds = timeoutSeconds(annoyanceLevel);
+            timeoutMember(bot, message, seconds);
+        } else if (annoyanceLevel == -1) {
+            message.channel.send(`Do not spam the ping command. Final warning.`);
+        }
+        message.delete();
+        return;
+    }
+    lastRun = now;
+    annoyanceLevel = -2;
+
     const pong = chooseBiased(pongs);
     pong.call(null, message, args, bot);
 }
@@ -49,3 +71,32 @@ const pongs = [
         await message.channel.send('Pong!');
     }
 ];
+
+/**
+ * 0  => 00:03:00
+ * 1  => 00:09:00
+ * 2  => 00:27:00
+ * 3  => 01:21:00
+ * 4  => 04:03:00
+ * 5+ => 12:09:00
+ * 
+ * @param {number} level
+ */
+function timeoutSeconds(level) {
+    return Math.round(3 * 60 * Math.pow(3, Math.min(level, 5)));
+}
+
+/**
+ * @param {import('../types/globals').botClient} bot
+ * @param {import('discord.js').Message} message
+ * @param {number} seconds
+ */
+async function timeoutMember(bot, message, seconds) {
+    if (!message.member) return;
+    try {
+        await message.member.timeout(seconds * 1000, 'Bot abuse');
+        if (message.channel.isSendable()) message.channel.send(`Ping spam detected. ${message.member} has been timed out for ${seconds} seconds.`);
+    } catch (e) {
+        logError(bot, 'user timeout', e);
+    }
+}
