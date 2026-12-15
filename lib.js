@@ -2,6 +2,9 @@ import { request } from 'https';
 import { Parser, ParserConfiguration } from '@logicandtrick/twhl-wikicode-parser';
 
 import { createRequire } from 'node:module';
+import { exec } from 'node:child_process';
+import { promisify } from 'node:util';
+
 const require = createRequire(import.meta.url);
 const { apikey } = require('./auth.json');
 
@@ -151,4 +154,11 @@ export function truncateText(text, limit) {
     if (typeof text !== 'string') return '';
     if (text.length <= limit) return text;
     return `${text.slice(0, limit).trimEnd()}...`;
+}
+
+export async function runShellCommand(command) {
+    const result = await promisify(exec).call(null, command, {
+        timeout: 1000,
+    });
+    return result.stdout.toString();
 }
